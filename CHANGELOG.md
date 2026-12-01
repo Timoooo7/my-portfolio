@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2 (1 Dec 2026)
+- Process step 03 text: we test each step, not the client.
+
 ## 0.2.1 (1 Dec 2026)
 - Fix: small font files were inlined as data URLs and blocked by the security policy. Fonts are now real files.
 

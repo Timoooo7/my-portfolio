@@ -17,7 +17,7 @@ export const values = [
 export const steps = [
   { title: 'Listen', text: 'You tell us how you work, in your own words.' },
   { title: 'Translate', text: 'We turn it into a clear scope: screens, flow and price. You agree before we build.' },
-  { title: 'Build in small steps', text: 'You test each step on your own phone.' },
+  { title: 'Build in small steps', text: 'We test each step on real phones, so every detail works. You see the progress as it grows.' },
   { title: 'Hand over', text: 'You get a short guide, and you know how to run it.' },
 ];
 
