@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Nyiur Studio theme TH3a (07-brand-sheet.md). Contrast on paper #fafaf8: ink 17.6:1, soft 11.9:1, muted 7.3:1,
+   link water-text 5.6:1. Leaf #b8e34a and water #1aa3c9 are for marks only, never for text. */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: #fafaf8;
+  --color-ink: #101814;
+  --color-soft: #2c3530;
+  --color-muted: #4a554f;
+  --color-line: #eceee9;
+  --color-water: #1aa3c9;
+  --color-water-text: #0d6f8a;
+  --color-leaf: #b8e34a;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-sans); line-height: 1.5; }
+:focus-visible { outline: 2px solid var(--color-water-text); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+button { cursor: pointer; }
+
+.nz-grid {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.nz-label { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; text-transform: uppercase; }
+.nz-dot { display: inline-block; width: 8px; height: 8px; background: var(--color-leaf); }
+.nz-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--color-ink); color: var(--color-paper); font-weight: 500; }
+.nz-btn:hover { background: #26332c; }
+.nz-btn-line { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--color-ink); font-weight: 500; background: var(--color-paper); }
+.nz-btn-line:hover { background: var(--color-line); }
+.nz-num { font-family: var(--font-mono); font-size: 28px; line-height: 1.2; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
