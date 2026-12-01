@@ -7,7 +7,7 @@ import SiteFooter from './components/SiteFooter.vue';
   <div class="nz-grid min-h-screen">
     <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
       <SiteHeader />
-      <main><RouterView /></main>
+      <main><RouterView :key="$route.path" /></main>
       <SiteFooter />
     </div>
   </div>

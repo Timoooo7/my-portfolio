@@ -9,4 +9,6 @@ import './style.css';
 import App from './App.vue';
 import { router } from './router.js';
 
-createApp(App).use(router).mount('#app');
+import { reveal } from './directives/reveal.js';
+
+createApp(App).use(router).directive('reveal', reveal).mount('#app');

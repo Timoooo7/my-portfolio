@@ -9,4 +9,4 @@ npm test         # content tests + build
 ```
 
 Deploy: Netlify, build `npm run build`, publish `dist` (see netlify.toml).
-Demo data is fake (`src/demo/fake-data.js`). Case study numbers come from the Yumora report.
+Screenshots in public/work/yumora are the real app with fake sample data. Case study numbers come from the Yumora report.
