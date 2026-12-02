@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Nyiur Studio theme TH3a (07-brand-sheet.md). Contrast on paper #fafaf8: ink 17.6:1, soft 11.9:1, muted 7.3:1,
+   link water-text 5.6:1. Leaf #b8e34a and water #1aa3c9 are for marks only, never for text. */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: #fafaf8;
+  --color-ink: #101814;
+  --color-soft: #2c3530;
+  --color-muted: #4a554f;
+  --color-line: #eceee9;
+  --color-water: #1aa3c9;
+  --color-water-text: #0d6f8a;
+  --color-leaf: #b8e34a;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-sans); line-height: 1.5; }
+:focus-visible { outline: 2px solid var(--color-water-text); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+button { cursor: pointer; }
+
+.nz-grid {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.nz-label { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; text-transform: uppercase; }
+.nz-dot { display: inline-block; width: 8px; height: 8px; background: var(--color-leaf); }
+.nz-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--color-ink); color: var(--color-paper); font-weight: 500; }
+.nz-btn:hover { background: #26332c; }
+.nz-btn-line { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--color-ink); font-weight: 500; background: var(--color-paper); }
+.nz-btn-line:hover { background: var(--color-line); }
+.nz-num { font-family: var(--font-mono); font-size: 28px; line-height: 1.2; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; scroll-padding-top: 80px; } }
+
+/* ---- Motion (D11 A: calm). Everything here is off with reduced motion. ---- */
+.nz-bar { background: rgb(250 250 248 / 0); border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s, backdrop-filter .3s; }
+.nz-bar.is-scrolled { background: rgb(250 250 248 / .82); border-bottom-color: var(--color-ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.nz-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
+.nz-link:hover { background-size: 100% 1px; }
+
+.nz-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.nz-reveal.is-in { opacity: 1; transform: none; }
+/* Section rule draws from left to right when the section comes in. */
+.nz-rule { position: relative; }
+.nz-rule::before { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: var(--color-ink); transform-origin: left; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.nz-rule.is-in::before { transform: scaleX(1); }
+.nz-shot { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.nz-shot:hover { transform: translateY(-4px); }
+/* Hero: grid fades in, then the title lines rise one by one. */
+.nz-hero-line { display: block; animation: nz-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.nz-hero-line:nth-child(2) { animation-delay: .12s; }
+@keyframes nz-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-reveal, .nz-reveal.is-in { opacity: 1; transform: none; transition: none; }
+  .nz-rule::before { transform: none; transition: none; }
+  .nz-hero-line { animation: none; }
+  .nz-shot, .nz-shot:hover { transform: none; transition: none; }
+}
